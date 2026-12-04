@@ -34,11 +34,11 @@ final class ThemeManager: ObservableObject {
 	static let shared = ThemeManager()
 	private let themeKey = "selectedTheme"
 	
-	@Published var currentTheme: Theme = ThemeManager.orange
+	@Published var currentTheme: Theme = ThemeManager.kbphone
 	
 	private init() {
 		let storedName = UserDefaults.standard.string(forKey: themeKey)
-		currentTheme = themes[storedName ?? ""] ?? ThemeManager.orange
+		currentTheme = themes[storedName ?? ""] ?? ThemeManager.kbphone
 	}
 	
 	func applyTheme(named name: String) {
@@ -52,6 +52,7 @@ final class ThemeManager: ObservableObject {
 	// MARK: - Theme Presets
 	
 	let themes: [String: Theme] = [
+		kbphone.name: kbphone,
 		orange.name: orange,
 		yellow.name: yellow,
 		green.name: green,
@@ -69,6 +70,13 @@ final class ThemeManager: ObservableObject {
 		titanium.name: titanium,
 		mineral_blue.name: mineral_blue
 	]
+	
+	// KB Phone placeholder blue (same as Android orange_main_*). Replace when branding is final.
+	static let kbphone = Theme(
+		name: "kbphone",
+		main100: Color(hex: "#DCEBFB"),
+		main500: Color(hex: "#1565C0")
+	)
 	
 	static let orange = Theme(
 		name: "orange",
